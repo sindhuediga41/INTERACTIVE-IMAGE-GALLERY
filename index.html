@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interactive Image Gallery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow-x:hidden}
+body{
+    font-family:Arial,sans-serif;
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+    flex-direction:column
+}
+header,footer{
+    width:100%;
+    background:#1e293b;
+    text-align:center;
+    padding:15px
+}
+.gallery{
+    width:100%;
+    max-width:1200px;
+    margin:auto;
+    padding:10px 20px 20px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px
+}
+.gallery img{
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    border-radius:10px;
+    cursor:pointer;
+    transition:transform .3s,box-shadow .3s
+}
+.gallery img:hover{
+    transform:translateY(-5px);
+    box-shadow:0 6px 18px rgba(56,189,248,.6)
+}
+.lightbox{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.85);
+    z-index:1000
+}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:10px}
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:30px;
+    cursor:pointer
+}
+footer{font-size:12px}
+
+@media(max-width:600px){
+    header{padding:8px}
+    .gallery{
+        grid-template-columns:repeat(3,1fr);
+        gap:10px;
+        padding:5px 10px 15px
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <h2>INTERACTIVE IMAGE GALLERY</h2>
+</header>
+<div class="gallery">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44ced2z3c/IMG_20260202_181106.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44ced2z3c/IMG_20260202_181039.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44ced2z3c/pink_lotus_flowers_with_leaves_on_water_with_reflection_4k_hd_flowers-1080x1920.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44ced2z3c/64cd4f5feb32962702e459cf3c573807.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44ced2z3c/hero-1200x2000.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44ced2z3c/61IxBHOECrL.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44cerean5/IMG_20260202_210627.jpg">
+    <img src="https://uploads.onecompiler.io/44brmup9k/44cerean5/HD-wallpaper-paper-boat-rain-thunder.jpg">
+</div>
+<div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img id="lightImg">
+</div>
+<footer>© 2026 Interactive Image Gallery</footer>
+<script>
+const imgs=document.querySelectorAll(".gallery img"),
+box=document.getElementById("lightbox"),
+boxImg=document.getElementById("lightImg"),
+close=document.querySelector(".close");
+imgs.forEach(i=>i.onclick=()=>{
+    box.style.display="flex";
+    boxImg.src=i.src;
+});
+close.onclick=hide;
+box.onclick=e=>e.target!==boxImg&&hide;
+function hide(){box.style.display="none"}
+</script></body>
+</html>
